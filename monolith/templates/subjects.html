@@ -2,8 +2,10 @@
 <h3>Yangi fan</h3>
 <form method="post"><input name="name" placeholder="Fan nomi" required><input name="teacher" placeholder="O'qituvchi"><button>Qo'shish</button></form>
 <table><tr><th>ID</th><th>Fan</th><th>O'qituvchi</th><th></th></tr>
-{% for r in rows %}<tr><form method="post" action="/subjects/{{ r.id }}/update">
-<td>{{ r.id }}</td><td><input name="name" value="{{ r.name }}"></td><td><input name="teacher" value="{{ r.teacher or '' }}"></td>
-<td><button>Saqlash</button></form>
+{% for r in rows %}<tr>
+<td>{{ r.id }}</td>
+<td><input form="u{{ r.id }}" name="name" value="{{ r.name }}" required></td>
+<td><input form="u{{ r.id }}" name="teacher" value="{{ r.teacher or '' }}"></td>
+<td><form id="u{{ r.id }}" method="post" action="/subjects/{{ r.id }}/update" style="display:inline"><button>Saqlash</button></form>
 <form method="post" action="/subjects/{{ r.id }}/delete" style="display:inline"><button>O'chirish</button></form></td></tr>{% endfor %}
 </table>{% endblock %}
