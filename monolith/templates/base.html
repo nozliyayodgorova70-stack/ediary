@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8"><title>Elektron kundalik</title>
+<style>
+body{font-family:Arial,sans-serif;max-width:900px;margin:20px auto;padding:0 12px}
+nav a{margin-right:14px}table{border-collapse:collapse;width:100%;margin:10px 0}
+td,th{border:1px solid #ccc;padding:6px}th{background:#eee}.flash{color:#b00}
+input,select{padding:4px;margin:2px}
+</style></head><body>
+<h2>Elektron kundalik tizimi</h2>
+<nav><a href="/">Bosh sahifa</a><a href="/students">O'quvchilar</a><a href="/subjects">Fanlar</a>
+<a href="/grades">Baholar</a><a href="/attendance">Davomat</a></nav><hr>
+{% for m in get_flashed_messages() %}<p class="flash">{{ m }}</p>{% endfor %}
+{% block body %}{% endblock %}
+</body></html>

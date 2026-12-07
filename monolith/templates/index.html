@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block body %}
+<h3>Statistika</h3>
+<ul>{% for k,v in counts.items() %}<li>{{ k }}: <b>{{ v }}</b></li>{% endfor %}</ul>
+<p>Xabarnoma rejimi: <b>{{ "mikroservis (REST API)" if remote else "ichki modul (monolit)" }}</b></p>
+{% endblock %}

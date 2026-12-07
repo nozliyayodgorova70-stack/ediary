@@ -1,0 +1,14 @@
+services:
+  notifier:
+    build: ./notifier
+    environment:
+      - NOTIFY_API_KEY=${NOTIFY_API_KEY}
+    ports: ["5001:5001"]
+  web:
+    build: ./monolith
+    environment:
+      - SECRET_KEY=${SECRET_KEY}
+      - NOTIFY_URL=http://notifier:5001
+      - NOTIFY_API_KEY=${NOTIFY_API_KEY}
+    ports: ["5000:5000"]
+    depends_on: [notifier]

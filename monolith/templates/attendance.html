@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block body %}
+<h3>Davomat belgilash</h3>
+<form method="post">
+<select name="student_id">{% for s in students %}<option value="{{ s.id }}">{{ s.full_name }}</option>{% endfor %}</select>
+<select name="status"><option>keldi</option><option>kelmadi</option><option>kech qoldi</option></select>
+<button>Saqlash</button></form>
+<table><tr><th>ID</th><th>O'quvchi</th><th>Sana</th><th>Holat</th><th></th></tr>
+{% for r in rows %}<tr><td>{{ r.id }}</td><td>{{ r.full_name }}</td><td>{{ r.att_date }}</td><td>{{ r.status }}</td>
+<td><form method="post" action="/attendance/{{ r.id }}/delete"><button>O'chirish</button></form></td></tr>{% endfor %}
+</table>{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block body %}
+<h3>Baho qo'yish</h3>
+<form method="post">
+<select name="student_id">{% for s in students %}<option value="{{ s.id }}">{{ s.full_name }}</option>{% endfor %}</select>
+<select name="subject_id">{% for s in subjects %}<option value="{{ s.id }}">{{ s.name }}</option>{% endfor %}</select>
+<input name="value" type="number" min="1" max="5" required><button>Saqlash</button></form>
+<table><tr><th>ID</th><th>O'quvchi</th><th>Fan</th><th>Baho</th><th>Sana</th><th></th></tr>
+{% for r in rows %}<tr><td>{{ r.id }}</td><td>{{ r.full_name }}</td><td>{{ r.subject }}</td><td>{{ r.value }}</td><td>{{ r.grade_date }}</td>
+<td><form method="post" action="/grades/{{ r.id }}/delete"><button>O'chirish</button></form></td></tr>{% endfor %}
+</table>{% endblock %}

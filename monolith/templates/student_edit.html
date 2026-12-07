@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block body %}
+<h3>O'quvchini tahrirlash</h3>
+<form method="post" action="/students/{{ s.id }}/save">
+<input name="full_name" value="{{ s.full_name }}" required><input name="class_name" value="{{ s.class_name }}" required>
+<input name="parent_name" value="{{ s.parent_name or '' }}"><input name="parent_contact" value="{{ s.parent_contact or '' }}">
+<button>Saqlash</button></form>{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block body %}
+<form method="get"><input name="q" value="{{ q }}" placeholder="Qidirish (ism yoki sinf)"><button>Qidirish</button></form>
+<h3>Yangi o'quvchi</h3>
+<form method="post" action="/students/save">
+<input name="full_name" placeholder="F.I.Sh." required><input name="class_name" placeholder="Sinf" required>
+<input name="parent_name" placeholder="Ota-ona ismi"><input name="parent_contact" placeholder="Telefon / Telegram ID">
+<button>Qo'shish</button></form>
+<table><tr><th>ID</th><th>F.I.Sh.</th><th>Sinf</th><th>Ota-ona</th><th>Aloqa</th><th></th></tr>
+{% for r in rows %}<tr><td>{{ r.id }}</td><td>{{ r.full_name }}</td><td>{{ r.class_name }}</td>
+<td>{{ r.parent_name }}</td><td>{{ r.parent_contact }}</td>
+<td><a href="/students/{{ r.id }}/edit">Tahrirlash</a>
+<form method="post" action="/students/{{ r.id }}/delete" style="display:inline"><button>O'chirish</button></form></td></tr>{% endfor %}
+</table>{% endblock %}
